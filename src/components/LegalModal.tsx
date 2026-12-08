@@ -30,7 +30,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
         <div className="booking-modal-body" style={{ padding: '32px', overflowY: 'auto', maxHeight: '60vh', fontSize: '0.95rem', lineHeight: '1.6', color: 'var(--color-text-main)', textAlign: 'left' }}>
           {type === 'impressum' ? (
             <div className="legal-content">
-              <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600 }}>Angaben gemäß § 5 DDG</h3>
               <p style={{ marginBottom: '16px' }}>
                 Kathrin Scheu<br />
                 Kinderwunschbegleitung Hamburg<br />
@@ -40,17 +39,24 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
 
               <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '24px' }}>Kontakt</h3>
               <p style={{ marginBottom: '16px' }}>
-                <a href="mailto:hallo@kinderwunschbegleitung-hamburg.de" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>hallo@kinderwunschbegleitung-hamburg.de</a>
+                Telefon: <a href="tel:+4915777555531" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>+49 157 77555531</a><br />
+                E-Mail: <a href="mailto:hallo@kinderwunschbegleitung-hamburg.de" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>hallo@kinderwunschbegleitung-hamburg.de</a>
               </p>
 
               <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '24px' }}>Umsatzsteuer-ID</h3>
               <p style={{ marginBottom: '16px' }}>
-                Umsatzsteuer-Identifikationsnummer gemäß §27a Umsatzsteuergesetz: DE463354093
+                Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+                DE463354093
               </p>
 
               <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '24px' }}>Redaktionell verantwortlich</h3>
               <p style={{ marginBottom: '16px' }}>
                 Kathrin Scheu
+              </p>
+
+              <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '24px' }}>Verbraucher&shy;streit&shy;beilegung/Universal&shy;schlichtungs&shy;stelle</h3>
+              <p style={{ marginBottom: '16px' }}>
+                Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
               </p>
 
               <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '24px' }}>Photocredits</h3>
