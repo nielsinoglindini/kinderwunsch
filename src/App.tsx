@@ -14,9 +14,11 @@ function App() {
     message: '',
     inPresence: false,
     onlineZoom: false,
-    privacyAccepted: false
+    privacyAccepted: false,
+    website: ''
   });
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
   const [legalType, setLegalType] = useState<'impressum' | 'privacy'>('privacy');
 
@@ -37,9 +39,11 @@ function App() {
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     
     try {
-      const response = await fetch('https://api.formdall.de/api/v1/f/vl8Ev9WKBNLX9UPc0L1isZ26hCOZLg10qCOQPBuM', {
+      const response = await fetch('contact.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -47,14 +51,28 @@ function App() {
         },
         body: JSON.stringify(contactForm)
       });
+
+      const result = await response.json().catch(() => null);
       
-      if (response.ok) {
+      if (response.ok && result?.success) {
         setContactSubmitted(true);
+        setContactForm({
+          name: '',
+          email: '',
+          message: '',
+          inPresence: false,
+          onlineZoom: false,
+          privacyAccepted: false,
+          website: ''
+        });
       } else {
-        alert("Es gab leider ein Problem beim Senden. Bitte versuche es später noch einmal.");
+        alert(result?.error || "Es gab leider ein Problem beim Senden. Bitte versuche es später noch einmal.");
       }
-    } catch (error) { console.error(error);
+    } catch (error) {
+      console.error(error);
       alert("Es gab leider ein Problem beim Senden. Bitte überprüfe deine Internetverbindung.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -407,6 +425,19 @@ function App() {
               </div>
             ) : (
               <form onSubmit={handleContactSubmit} style={{ textAlign: 'left', maxWidth: '600px', margin: '0 auto' }}>
+                <div style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    type="text"
+                    id="contact-website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={contactForm.website}
+                    onChange={handleContactChange}
+                  />
+                </div>
+
                 <div className="form-group" style={{ marginBottom: '20px' }}>
                   <label htmlFor="contact-name" style={{ display: 'block', marginBottom: '8px', fontWeight: 500 }}>Vor- und Nachname</label>
                   <input
@@ -494,9 +525,10 @@ function App() {
                 <button
                   type="submit"
                   className="btn btn-primary"
-                  style={{ width: '100%', padding: '16px', fontSize: '1.1rem', cursor: 'pointer', display: 'block' }}
+                  disabled={isSubmitting}
+                  style={{ width: '100%', padding: '16px', fontSize: '1.1rem', cursor: isSubmitting ? 'not-allowed' : 'pointer', opacity: isSubmitting ? 0.7 : 1, display: 'block' }}
                 >
-                  Nachricht abschicken
+                  {isSubmitting ? 'Nachricht wird gesendet...' : 'Nachricht abschicken'}
                 </button>
               </form>
             )}

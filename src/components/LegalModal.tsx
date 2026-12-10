@@ -216,18 +216,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
 
               <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '28px' }}>4. Datenerfassung auf dieser Website</h3>
               
-              <h4 style={{ fontSize: '1.05rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '16px' }}>Kontaktformular & Formularübermittlung via Formdall</h4>
+              <h4 style={{ fontSize: '1.05rem', marginBottom: '8px', color: 'var(--color-text-main)', fontWeight: 600, marginTop: '16px' }}>Kontaktformular</h4>
               <p style={{ marginBottom: '16px' }}>
-                Wenn Sie uns per Kontaktformular oder Buchungsanfrage Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
-              </p>
-              <p style={{ marginBottom: '16px' }}>
-                Für die technische Bereitstellung, Verarbeitung und Weiterleitung unserer Formularanfragen nutzen wir den Dienst <strong>Formdall</strong> (ein Angebot der Formdall UG (haftungsbeschränkt) i. G., Deutschland). Wenn Sie eine Nachricht über unser Kontaktformular absenden, werden die von Ihnen eingegebenen Formulardaten an die Server von Formdall übermittelt und von dort als E-Mail an uns weitergeleitet. Die Datenverarbeitung erfolgt ausschließlich auf Servern innerhalb der Europäischen Union (Frankfurt am Main, Deutschland).
+                Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
               </p>
               <p style={{ marginBottom: '16px' }}>
                 Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sofern diese abgefragt wurde; die Einwilligung ist jederzeit widerrufbar.
-              </p>
-              <p style={{ marginBottom: '16px' }}>
-                Wir haben mit Formdall einen Vertrag zur Auftragsverarbeitung (AVV) abgeschlossen, der gewährleistet, dass Formdall die personenbezogenen Daten unserer Websitebesucher streng nach unseren Weisungen und unter Einhaltung der Vorgaben der DSGVO verarbeitet.
               </p>
               <p style={{ marginBottom: '16px' }}>
                 Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Bestimmungen – insbesondere Aufbewahrungsfristen – bleiben unberührt.
