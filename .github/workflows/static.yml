@@ -1,4 +1,4 @@
-name: Build, Vorschau & Deploy to IONOS
+name: Build & GitHub Pages Vorschau
 
 on:
   push:
@@ -11,7 +11,6 @@ permissions:
   id-token: write
 
 jobs:
-  # Schritt 1: Läuft automatisch bei jedem Push auf main (Lint & Build)
   build:
     name: Build & Syntax Check
     runs-on: ubuntu-latest
@@ -34,13 +33,6 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Save dist artifact for IONOS deploy
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-bundle
-          path: ./dist
-          retention-days: 7
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -49,7 +41,6 @@ jobs:
         with:
           path: './dist'
 
-  # Schritt 2a: Automatische Vorschau auf GitHub Pages (separater Job, behebt den Artifact-Fehler)
   deploy-pages:
     name: GitHub Pages Vorschau
     needs: build
@@ -64,52 +55,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-
-  # Schritt 2b: Pausiert automatisch und wartet auf dein manuelles Approval ("ionos-live")
-  deploy-ionos:
-    name: Deploy to IONOS (Live)
-    needs: build
-    concurrency:
-      group: "ionos-live"
-      cancel-in-progress: false
-    environment:
-      name: ionos-live
-      url: https://kinderwunschbegleitung-hamburg.de
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download tested dist artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-bundle
-          path: ./dist
-
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
-
-      - name: Upload dist/ to IONOS via SFTP
-        env:
-          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
-          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
-          IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
-          IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR || '/public' }}
-        run: |
-          if [ -z "$IONOS_SFTP_HOST" ] || [ -z "$IONOS_SFTP_USER" ] || [ -z "$IONOS_SFTP_PASSWORD" ]; then
-            echo "Fehler: Bitte hinterlege zuerst die GitHub Secrets IONOS_SFTP_HOST, IONOS_SFTP_USER und IONOS_SFTP_PASSWORD."
-            exit 1
-          fi
-
-          export LFTP_PASSWORD="$IONOS_SFTP_PASSWORD"
-
-          lftp <<EOF
-          set cmd:fail-exit yes
-          set sftp:auto-confirm yes
-          set net:timeout 20
-          set net:max-retries 3
-          open --env-password -p 22 "sftp://${IONOS_SFTP_USER}@${IONOS_SFTP_HOST}"
-          mirror --reverse --delete --verbose --parallel=4 \
-            --exclude-glob mail-config.php \
-            --exclude-glob mail-config.example.php \
-            --exclude-glob .htaccess \
-            ./dist "${IONOS_REMOTE_DIR}"
-          bye
-          EOF
