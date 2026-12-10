@@ -15,12 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Schritt 1: Läuft automatisch bei jedem Push auf main (Test, Build & GitHub Pages Vorschau)
-  build-and-preview:
-    name: Build & GitHub Pages Vorschau
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Schritt 1: Läuft automatisch bei jedem Push auf main (Lint & Build)
+  build:
+    name: Build & Syntax Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -52,18 +49,27 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './dist'
 
+  # Schritt 2a: Automatische Vorschau auf GitHub Pages (separater Job, behebt den Artifact-Fehler)
+  deploy-pages:
+    name: GitHub Pages Vorschau
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
-  # Schritt 2: Pausiert automatisch und wartet auf dein manuelles Approval in GitHub ("ionos-live")
+  # Schritt 2b: Pausiert automatisch und wartet auf dein manuelles Approval ("ionos-live")
   deploy-ionos:
     name: Deploy to IONOS (Live)
-    needs: build-and-preview
+    needs: build
     environment:
       name: ionos-live
       url: https://kinderwunschbegleitung-hamburg.de
